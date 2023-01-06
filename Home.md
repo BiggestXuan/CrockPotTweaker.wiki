@@ -44,6 +44,7 @@ Constructor: `CrTRequirement()`
 weight = 10, time = 200, potlevel = 0
 <recipetype:crockpot:crock_pot_cooking>.addRecipe(name as string,require as CrTRequirement,output as IItemStack,priority as int);
 <recipetype:crockpot:crock_pot_cooking>.addRecipe(name as string,require as CrTRequirement,output as IItemStack,priority as int,weight as int,time as int,potlevel as int);
+<recipetype:crockpot:crock_pot_cooking>.removeRecipe(output as IItemStack);
 ```
 Example:  
   
@@ -62,4 +63,43 @@ new CrTRequirement()
 .addMustItem(<item:minecraft:diamond>,1)
 .addMustItemLessThan(<item:minecraft:cod>,1),
 <item:minecraft:obsidian>,100,100,100,0);
+
+<recipetype:crockpot:crock_pot_cooking>.removeRecipe(<item:crockpot:hot_chili>);
+```
+
+# Explosion Recipe
+  
+```
+<recipetype:crockpot:explosion_crafting>.addRecipe(name as string,input as IIngredient,output as IItemStack,lossRate as float,onlyBlock as boolean);
+<recipetype:crockpot:explosion_crafting>.removeRecipe(output as IItemStack);
+```
+  
+Example:
+  
+```
+<recipetype:crockpot:explosion_crafting>.addRecipe("diamond",<item:minecraft:diamond_block>,<item:minecraft:diamond>*9,0.1f,false);
+
+<recipetype:crockpot:explosion_crafting>.addRecipe("gold",<item:minecraft:gold_block>,<item:minecraft:gold_ingot>*9,0f,true);
+```
+
+# Piglin Trade
+## CrTWeightItem
+`import mods.crockpot.CrTWeightItem;`
+  
+Constructor:   
+  
+- `CrTWeightItem(stack as IItemStack,min as int,max as int);`
+- `CrTWeightItem(stack as IItemStack,min as int,max as int,weight as int);`
+  
+## Trade
+  
+`<recipetype:crockpot:piglin_bartering>.addRecipe(name as string,item as IIngredient,outputs as CrTWeightItem[]);`
+
+Example:
+  
+```
+<recipetype:crockpot:piglin_bartering>.addRecipe("emerald_to_coal",<item:minecraft:emerald>,[
+    new CrTWeightItem(<item:minecraft:coal>,1,9,4),
+    new CrTWeightItem(<item:minecraft:coal_block>,1,2)
+]);
 ```
